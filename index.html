@@ -40,10 +40,11 @@
   "mainEntity": {
     "@type": "Person",
     "name": "Alexandre Devroye",
-    "alternateName": "Alex Way",
+    "alternateName": ["Alex Way", "Devroye Alexandre"],
     "url": "https://alexandre-devroye.vercel.app/",
     "image": "https://alexandre-devroye.vercel.app/about-alex.jpg",
-    "jobTitle": "Développeur full-stack",
+    "jobTitle": "Développeur full-stack, fondateur de CyberDojo",
+    "worksFor": {"@type": "Organization", "name": "CyberDojo", "url": "https://www.cyberdojo.be"},
     "email": "mailto:alexandre.devroye@std.heh.be",
     "address": {"@type": "PostalAddress", "addressLocality": "La Louvière", "addressCountry": "BE"},
     "affiliation": {"@type": "CollegeOrUniversity", "name": "Haute École en Hainaut (HEH)", "url": "https://www.heh.be"},
@@ -51,7 +52,9 @@
     "sameAs": [
       "https://github.com/XELAEYORVED",
       "https://www.linkedin.com/in/alexandre-devroye-5b145624b/",
-      "https://www.youtube.com/@alexdevway"
+      "https://www.youtube.com/@alexdevway",
+      "https://www.cyberdojo.be/qui-suis-je",
+      "https://www.instagram.com/cyberdojo.be/"
     ]
   }
 }
@@ -460,6 +463,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .cdtag .hl{color:var(--red)}
 .cd .lead2{color:var(--muted);margin-bottom:14px;max-width:52ch}
 .cd .lead2 b{color:var(--fg);font-weight:600}
+.cd .lead2 a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
 .cdpts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
 @media(max-width:520px){.cdpts{grid-template-columns:1fr}}
 .cdpt{background:var(--bg);padding:16px 15px}
@@ -834,7 +838,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="cd" data-reveal>
       <div>
         <p class="cdtag"><span class="hl">Sensibiliser</span><br>contre les arnaques en ligne.</p>
-        <p class="lead2">J'ai fondé <b>CyberDojo</b>, une initiative de sensibilisation portée par un compte Instagram. La mission : <b>protéger les personnes les plus vulnérables</b> face aux arnaques en ligne — phishing, faux supports techniques, fraudes au sentiment — avec des explications claires et sans jargon.</p>
+        <p class="lead2">J'ai fondé <b><a href="https://www.cyberdojo.be" rel="noopener">CyberDojo</a></b>, une initiative de sensibilisation avec un site, <a href="https://www.cyberdojo.be" rel="noopener">cyberdojo.be</a>, et un compte Instagram. La mission : <b>protéger les personnes les plus vulnérables</b> face aux arnaques en ligne — phishing, faux supports techniques, fraudes au sentiment — avec des explications claires et sans jargon.</p>
         <p class="lead2">Au-delà des publications, je veux donner des <b>conférences gratuites</b> pour aller à la rencontre des publics les plus exposés et leur transmettre les bons réflexes : apprendre à se défendre.</p>
         <div class="cdpts">
           <div class="cdpt"><div class="n">Format</div><div class="d">Contenus clairs, cas réels décortiqués</div></div>
@@ -852,6 +856,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <div class="row"><span>Public</span><span>Grand public · seniors</span></div>
           <div class="row"><span>Mission</span><span>Prévention &amp; terrain</span></div>
         </div>
+        <a class="igcta" href="https://www.cyberdojo.be" target="_blank" rel="noopener">Visiter cyberdojo.be ↗</a>
         <a class="igcta" href="https://www.instagram.com/cyberdojo.be/" target="_blank" rel="noopener">Suivre sur Instagram ↗</a>
       </div>
     </div>
@@ -898,7 +903,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="soc">
       <a class="btn red" href="mailto:alexandre.devroye@std.heh.be">Écrire ↗</a>
       <a class="btn" href="https://www.youtube.com/@alexdevway" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn" href="https://www.instagram.com/cyberdojo.be/" target="_blank" rel="noopener">CyberDojo</a>
+      <a class="btn" href="https://www.cyberdojo.be" target="_blank" rel="noopener">CyberDojo</a>
+      <a class="btn" href="https://www.instagram.com/cyberdojo.be/" target="_blank" rel="noopener">Instagram</a>
       <a class="btn" href="https://github.com/XELAEYORVED" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/alexandre-devroye-5b145624b/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
