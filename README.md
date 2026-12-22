@@ -53,8 +53,8 @@ Le site n'a **aucune dépendance et aucune étape de build** : un seul fichier `
 ```
 portfolio/
 ├── index.html             # Tout le site : HTML, CSS et JS
-├── about-alex.webp/.jpg   # Photos (WebP + JPG de secours)
-├── alex-karate.webp/.jpg
+├── alexandre-devroye.webp/.jpg   # Photos (WebP + JPG de secours)
+├── alexandre-devroye-karate.webp/.jpg
 ├── *-logo.png             # Logos des écoles et entreprises (timeline)
 ├── og-image.jpg           # Image d'aperçu pour les réseaux sociaux (1200×630)
 ├── favicon.svg            # Icône de l'onglet
