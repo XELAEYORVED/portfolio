@@ -79,13 +79,14 @@ const SHAPES={
 const FW=new Float32Array((N+1)*3),FN=new Float32Array((N+1)*3);const A=new Float64Array(6),B=new Float64Array(6),C=new Float64Array((N+1)*6);
 const weave=(fa,fb,m,t)=>{
  for(let i=0;i<=N;i++){const u=i/N;fa(u,t,A);if(m>0)fb(u,t,B);for(let j=0;j<6;j++)C[i*6+j]=m>0?A[j]+(B[j]-A[j])*m:A[j]}
- let pw=[0,0,1];
- for(let i=0;i<=N;i++){const a=Math.max(0,i-1)*6,b=Math.min(N,i+1)*6,c=i*6;
+ // entre deux formes, le ruban s'ouvre en profondeur au lieu de se plier
+ if(m>0&&m<1){const k=-3*Math.sin(Math.PI*m);for(let i=0;i<=N;i++)C[i*6+2]+=k*(i/N-.5)}
+ // la largeur suit le ruban de proche en proche : aucune torsion brutale possible
+ let wx=C[3],wy=C[4],wz=C[5];
+ for(let i=0;i<=N;i++){const a=Math.max(0,i-1)*6,b=Math.min(N,i+1)*6,f=i*3;
   let tx=C[b]-C[a],ty=C[b+1]-C[a+1],tz=C[b+2]-C[a+2],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
-  let wx=C[c+3],wy=C[c+4],wz=C[c+5],d=wx*tx+wy*ty+wz*tz;wx-=d*tx;wy-=d*ty;wz-=d*tz;l=Math.hypot(wx,wy,wz);
-  if(l<.12){wx+=pw[0]*.3;wy+=pw[1]*.3;wz+=pw[2]*.3;l=Math.hypot(wx,wy,wz)||1}wx/=l;wy/=l;wz/=l;pw=[wx,wy,wz];
-  const nx=ty*wz-tz*wy,ny=tz*wx-tx*wz,nz=tx*wy-ty*wx;{const f=i*3;FW[f]=wx;FW[f+1]=wy;FW[f+2]=wz;FN[f]=nx;FN[f+1]=ny;FN[f+2]=nz}
-  }};
+  const d=wx*tx+wy*ty+wz*tz;wx-=d*tx;wy-=d*ty;wz-=d*tz;l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
+  FW[f]=wx;FW[f+1]=wy;FW[f+2]=wz;FN[f]=ty*wz-tz*wy;FN[f+1]=tz*wx-tx*wz;FN[f+2]=tx*wy-ty*wx}};
 
 const tube=(strands,R)=>{const g=new THREE.BufferGeometry(),V=strands*(N+1)*(R+1),p=new Float32Array(V*3),n=new Float32Array(V*3),a=new Float32Array(V*2),I=[];
  for(let s=0;s<strands;s++)for(let i=0;i<=N;i++)for(let k=0;k<=R;k++){const o=(s*(N+1)+i)*(R+1)+k;a[o*2]=i/N;a[o*2+1]=s;if(i<N&&k<R)I.push(o,o+R+1,o+1,o+1,o+R+1,o+R+2)}
@@ -99,7 +100,7 @@ const taper=u=>Math.min(1,Math.max(.02,Math.sin(Math.PI*Math.min(1,Math.max(0,u)
 const chrome=(()=>{const q=new THREE.Scene(),b=(x,y,z,w,h,d,i)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i*1.04)}));o.position.set(x,y,z);q.add(o)};q.add(new THREE.Mesh(new THREE.SphereGeometry(40,16,12),new THREE.MeshBasicMaterial({color:0x08090b,side:THREE.BackSide})));b(0,16,0,30,.5,9,5);b(0,15,16,30,.5,5,2.4);b(-16,2,4,.5,22,3,6);b(-15,0,13,.5,22,1.2,3);b(16,4,2,.5,20,6,3.4);b(5,-1,22,2.2,16,.5,2.2);b(-7,3,22,.8,20,.5,3.5);b(0,-16,4,34,.5,14,.55);return new THREE.PMREMGenerator(renderer).fromScene(q,0).texture})();
 // Métal liquide : un filet de chrome dont l'épaisseur ondule
 const mT=tube(1,small?20:28),metalL=mk(mT.g,new THREE.MeshPhysicalMaterial({color:0xdfe2e8,metalness:1,roughness:.045,envMap:chrome,envMapIntensity:1.15}));
-const habille=(t,grow,w,clair)=>{metalL.material.emissive.setRGB(.06*clair,.062*clair,.067*clair);metalL.visible=true;metalL.position.copy(belt.position);metalL.rotation.copy(belt.rotation);metalL.scale.copy(belt.scale);const e=grow*1.02;mT.lay(u=>w*(.078+.03*Math.sin(u*15-t*.7)+.012*Math.sin(u*37+t*.5))*taper(u)*Math.min(1,Math.max(0,(e-u)*30))+.0003)};
+const habille=(t,grow,w,clair)=>{metalL.material.emissive.setRGB(.06*clair,.062*clair,.067*clair);metalL.visible=true;metalL.position.copy(belt.position);metalL.rotation.copy(belt.rotation);metalL.scale.copy(belt.scale);const e=grow*1.02;mT.lay(u=>w*(.078+.03*Math.sin(u*15-t*.7)+.012*Math.sin(u*37+t*.5))*taper(u)*Math.min(1,Math.max(0,(e-u)*30)))};
 // ---------- Le téléphone ----------
 const phone=new THREE.Group();scene.add(phone);
 const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
@@ -136,7 +137,7 @@ const card=new THREE.Group();scene.add(card);
 const el=k=>document.querySelector(`[data-k=${k}]`),sRGB=h=>new THREE.Color(h).convertSRGBToLinear();
 const show=document.getElementById('show'),stage=document.getElementById('stage'),arts=[...document.querySelectorAll('#list article')],way=document.getElementById('parcours'),dojo=document.getElementById('labo'),port=el('portrait');
 let keys=[],vw=0,vh=0,px;
-const measure=()=>{const nw=canvas.clientWidth,nh=canvas.clientHeight;if(nw!==vw||nh!==vh){vw=nw;vh=nh;px=VH/vh;renderer.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix()}
+const measure=()=>{const nw=canvas.clientWidth,nh=canvas.clientHeight;if(nw!==vw||nh!==vh){vw=nw;vh=nh;px=VH/vh;renderer.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();if(born!==null&&!vide)renderer.render(scene,cam)}
  const top=e=>e.getBoundingClientRect().top+scrollY,mid=e=>top(e)+e.offsetHeight/2-vh/2,wide=vw>=760;
  const h=stage.offsetHeight,s0=top(show),s1=s0+show.offsetHeight-h;
  keys=[
@@ -152,7 +153,7 @@ const measure=()=>{const nw=canvas.clientWidth,nh=canvas.clientHeight;if(nw!==vw
 };
 const ease=x=>x<0?0:x>1?1:x*x*x*(x*(x*6-15)+10),mix=(a,b,m)=>a+(b-a)*m;
 const place=k=>{const r=k.e.getBoundingClientRect();if(k.off)return{x:(vw/2+vh*1.1)*px,y:0,s:k.s(r)*px};return{x:(r.left+r.width/2-vw/2)*px,y:-(r.top+r.height*(.5+(k.dy||0))-vh/2)*px,s:k.s(r)*px}};
-let mx=0,my=0,sx=0,sy=0,drag=null,dr=0,dv=0,born=null,sc=scrollY,last=0,flux=0,elan=0,lu=null,pair=0;
+let mx=0,my=0,sx=0,sy=0,drag=null,dr=0,dv=0,born=null,sc=scrollY,last=0,flux=0,elan=0,lu=null,vide=false;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/vw-.5;my=e.clientY/vh-.5}if(drag!==null){dv=(e.clientX-drag)*.011;dr+=dv;drag=e.clientX}});
 stage.addEventListener('pointerdown',e=>{drag=e.clientX;dv=0});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
 const frame=now=>{
@@ -163,10 +164,10 @@ const frame=now=>{
  sc+=(scrollY-sc)*(calm?1:1-Math.exp(-dt*11));sx+=(mx-sx)*lisse(3.7);sy+=(my-sy)*lisse(3.7);
  let i=0;while(i<keys.length-2&&sc>=keys[i+1].at)i++;
  const a=keys[i],b=keys[i+1],m=ease((sc-a.at)/Math.max(1,b.at-a.at)),pa=place(a),pb=place(b);
- const cache=a.off&&b.off;metalL.visible=!cache;if(!cache){weave(SHAPES[a.f],SHAPES[b.f],a.f===b.f?0:m,t);
+ const cache=a.off&&b.off;metalL.visible=!cache;if(!cache){const trace=b.f==='cercle'&&a.f!=='cercle';if(trace)weave(SHAPES[m<.5?a.f:b.f],null,0,t);else weave(SHAPES[a.f],SHAPES[b.f],a.f===b.f?0:m,t);
  belt.position.set(mix(pa.x,pb.x,m),mix(pa.y,pb.y,m),0);belt.scale.setScalar(mix(pa.s,pb.s,m));
  belt.rotation.set(mix(a.r[0],b.r[0],m)+(sy*.35+elan*.4)*sway,mix(a.r[1],b.r[1],m)+sx*.6*sway+Math.sin(t*.3)*.08*sway,mix(a.r[2],b.r[2],m));
- const grow=calm?1:1-(1-Math.min(1,Math.max(0,(now-born)/2200)))**3;habille(t,grow,mix(a.w||1,b.w||1,m),mix(a.b||0,b.b||0,m))}
+ const grow=(calm?1:1-(1-Math.min(1,Math.max(0,(now-born)/2200)))**3)*(trace?Math.abs(1-2*m):1);habille(t,grow,mix(a.w||1,b.w||1,m),mix(a.b||0,b.b||0,m))}
  {const q=port.getBoundingClientRect(),v=q.top<vh*1.1&&q.bottom>-vh*.1&&card.userData.off!==false;card.visible=v;if(v){const k=(q.top+q.height/2-vh/2)/vh;card.position.set((q.left+q.width/2-vw/2)*px,-(q.top+q.height/2-vh/2)*px,0);card.scale.setScalar(q.height*px*.88/1.72);card.rotation.set(sy*.2*sway+k*.25*sway,-.3+sx*.6*sway+(calm?0:k*1.1),.03)}}
  // téléphone : un demi-tour cache le changement d'écran
  const r=stage.getBoundingClientRect(),seen=r.top<vh*1.1&&r.bottom>-vh*.1;phone.visible=seen;
@@ -179,9 +180,8 @@ const frame=now=>{
   phone.position.set(X+mix(.2,.07,q)*SW,Y-mix(.2,.07,q)*SH,mix(lw*.62,lw*.95,q));phone.scale.setScalar(ph/2*(1-mix(lw*.62,lw*.95,q)/DIST));phone.rotation.set(.06+sy*.25*sway,(calm?0:z*T)+mix(-.5,-.3,q)+sx*.5*sway+sp+dr,.04);
   const shut=calm?0:Math.sin(Math.PI*z)**.8;mac.visible=true;mac.scale.setScalar(lw/2.4);mac.position.set(X-mix(.03,.12,q)*SW,Y+mix(-.13,.06,q)*SH,mix(0,-1.6,q));mac.rotation.set(.3+sy*.15*sway,mix(.16,.42,q)+sx*.35*sway-sp+dr*.6,0);lid.rotation.x=mix(-.24,Math.PI/2-.015,shut);if(pcM.map!==pcT[n])pcM.map=pcT[n];}else{mac.visible=false;lu=null}
  // rien à l'écran : la carte graphique se repose
- const plein=metalL.visible||seen||card.visible;if(small){renderer.shadowMap.autoUpdate=false;if(pair++%2===0)renderer.shadowMap.needsUpdate=true}
+ const plein=metalL.visible||seen||card.visible;
  if(plein||!vide)renderer.render(scene,cam);vide=!plein};
-let vide=false;
 // ---------- Préparation pendant la signature : tout est envoyé à la carte graphique avant le premier défilement ----------
 let pret=false;
 const prepare=()=>{if(!pret){pret=true;const v=[phone,mac,card,metalL].map(o=>[o,o.visible]);v.forEach(([o])=>o.visible=true);renderer.shadowMap.needsUpdate=true;renderer.render(scene,cam);renderer.clear();v.forEach(([o,x])=>o.visible=x);return true}
@@ -195,7 +195,7 @@ const regle=n=>{const d=n-hier;hier=n;if(fige||d>250||document.hidden)return;som
 measure();const ro=new ResizeObserver(measure);ro.observe(document.body);addEventListener('resize',measure);
 window.pfFrame=frame;
 if(calm){const once=()=>requestAnimationFrame(frame);addEventListener('scroll',once,{passive:true});addEventListener('resize',once);once()}
-else if(!window.pfStill){const loop=n=>{requestAnimationFrame(loop);const r=rideau();if(r<2400)return;const occupe=prepare();if(r<2850)return;if(!sheetOpen){frame(n);if(!occupe)regle(n)}else hier=n};requestAnimationFrame(loop)}
+else if(!window.pfStill){const loop=n=>{requestAnimationFrame(loop);const r=rideau();if(r<2400)return;const occupe=prepare();if(r<2850)return;if(!sheetOpen){if(!occupe)regle(n);frame(n)}else hier=n};requestAnimationFrame(loop)}
 }
 // ---------- Fiche projet : démo, conception, technologies ----------
 const sheet=document.getElementById('sheet'),sc=document.getElementById('sc');let stopDemo=null,from=null;
