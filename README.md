@@ -20,6 +20,7 @@ Je suis étudiant en **bachelier Réseaux & Télécommunications à la HEH** (La
 - [Fonctionnalités](#fonctionnalités)
 - [Stack technique](#stack-technique)
 - [Structure du projet](#structure-du-projet)
+- [Modifier un projet](#modifier-un-projet)
 - [Lancer le projet en local](#lancer-le-projet-en-local)
 - [Déploiement](#déploiement)
 - [Performance & SEO](#performance--seo)
@@ -27,41 +28,50 @@ Je suis étudiant en **bachelier Réseaux & Télécommunications à la HEH** (La
 
 ## Fonctionnalités
 
-- **Hero animé** : un champ de particules dessiné sur `<canvas>`, qui réagit à la souris.
-- **Thème clair / sombre** : il suit le réglage du système, se change d'un clic, et le choix est mémorisé.
-- **Parcours** : une timeline qui s'anime quand on arrive dessus en faisant défiler la page.
-- **Index des projets** : un accordéon avec, pour chaque projet, sa composition technique et un aperçu.
-- **Stack** : une grille avec les logos officiels des technologies.
-- **Responsive** : testé de 320 px (petit mobile) à 1440 px (ordinateur).
-- **Accessibilité** : navigation au clavier, `aria-*`, et prise en compte de `prefers-reduced-motion`, qui coupe les animations pour les personnes qui le demandent.
+- **Scène 3D** : un filet de métal traverse la page, un ordinateur et un téléphone montrent les projets (Three.js).
+- **Fiches projets** : chaque projet s'ouvre avec sa conception, ses technologies et, souvent, une démo interactive.
+- **Parcours** : l'année défile à mesure qu'on avance dans la page.
+- **Responsive** : ordinateur et mobile.
+- **Accessibilité** : navigation au clavier, `aria-*`, et prise en compte de `prefers-reduced-motion`, qui coupe les animations.
 
 ## Stack technique
 
 | Domaine | Choix |
 |---|---|
 | Structure | HTML5 sémantique |
-| Style | CSS natif : variables, `clamp()`, container queries, `color-mix()` |
+| Style | CSS natif |
 | Interactions | JavaScript vanilla, sans framework |
-| Animations | Canvas 2D, `IntersectionObserver`, transitions CSS |
-| Typographies | Syne, Archivo, Space Mono (Google Fonts) |
+| 3D | Three.js r128, hébergé avec le site |
+| Typographie | Police système, Inter en secours (Google Fonts) |
 | Hébergement | Vercel |
-
-Le site n'a **aucune dépendance et aucune étape de build** : un seul fichier `index.html` et des images.
 
 ## Structure du projet
 
 ```
 portfolio/
-├── index.html             # Tout le site : HTML, CSS et JS
-├── alexandre-devroye.webp/.jpg   # Photos (WebP + JPG de secours)
-├── alexandre-devroye-karate.webp/.jpg
-├── *-logo.png             # Logos des écoles et entreprises (timeline)
+├── index.html             # La page : HTML, CSS et scène 3D
+├── projets.js             # Les textes de tous les projets
+├── cartes.js              # Le dessin des cartes projets
+├── demos.js, demos/       # Les démos interactives
+├── logos.js, img/logos/   # Les technologies et leurs logos
+├── outils/generer.mjs     # Écrit les cartes en dur dans index.html
+├── roadtoccna.html        # Le site ROADTOCCNA, montré dans sa fiche
+├── alexandre-devroye*.jpg/.webp  # Photos indexées par Google : ne pas renommer
 ├── og-image.jpg           # Image d'aperçu pour les réseaux sociaux (1200×630)
-├── favicon.svg            # Icône de l'onglet
-├── apple-touch-icon.png   # Icône pour l'écran d'accueil iOS
-├── robots.txt             # Règles pour les moteurs de recherche
-└── sitemap.xml            # Plan du site pour Google
+├── google8128cb0367ea96b4.html   # Validation Google Search Console : ne pas supprimer
+├── robots.txt
+└── sitemap.xml
 ```
+
+## Modifier un projet
+
+Changer le texte dans `projets.js`, puis lancer :
+
+```bash
+node outils/generer.mjs
+```
+
+Cette commande recopie les cartes dans `index.html`, pour que Google les lise sans exécuter le JavaScript.
 
 ## Lancer le projet en local
 
@@ -88,14 +98,15 @@ Le site est hébergé sur **Vercel** et se déploie tout seul :
 ## Performance & SEO
 
 **Performance**
-- Images en **WebP** (−35 à −50 % de poids), chargées en différé (`loading="lazy"`).
-- Animations calculées par la carte graphique (`transform`) plutôt que redessinées en continu.
-- Parallax et particules en pause quand ils ne sont pas visibles.
+- Photos en **WebP**, avec JPG de secours.
+- La scène 3D s'arrête quand une fiche projet est ouverte.
 
 **SEO**
 - Balises `title`, `description` et `canonical` optimisées.
 - **Open Graph / Twitter Cards**, pour un aperçu soigné sur LinkedIn, WhatsApp et Discord.
 - **Données structurées JSON-LD** (`ProfilePage` / `Person`).
+- Cartes projets écrites dans le HTML, lisibles sans JavaScript.
+- Pages de démo en `noindex`, pour ne pas concurrencer la page principale.
 - `robots.txt` et `sitemap.xml`, avec le site validé dans Google Search Console.
 
 ## Contact
