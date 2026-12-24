@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ROADTOCCNA</title>
+<meta name="claude:search" content="Site gratuit en français pour réviser le CCNA de Cisco. On suit un paquet à travers un réseau, on manipule les bits d'un masque, on s'entraîne aux sous-réseaux avec correction, et on tape des commandes dans un switch simulé. Feuille de route du nouvel examen 200-301 v2.0.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#08262b;--teal:#00a3a3;--deep:#00363c;--sun:#ffe14d;--soft:#4b666a;--line:#cfdfdf}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}h1,h2{font-stretch:118%;font-weight:850;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(32px,5vw,58px)}h3{font-size:23px;line-height:1.2}
+.w{width:min(1160px,100% - 36px);margin-inline:auto}section{padding-block:clamp(60px,8vw,110px)}.lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft);max-width:44em;margin-top:14px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}.b{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-weight:700}.b.y{background:var(--sun);color:var(--ink)}.b.o{background:#e3eeee;color:var(--ink)}.b:disabled{opacity:.4}
+:focus-visible{outline:3px solid #ff5c35;outline-offset:3px}code,.m{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}nav .w{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;min-height:56px;display:flex;align-items:center;padding:0 13px;font-weight:600}nav a:hover{color:var(--sun)}nav a:first-child{padding-left:0;font-weight:900;font-stretch:120%}
+#top{background:var(--teal);padding-block:clamp(48px,7vw,90px);color:var(--ink)}#top .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}h1{font-size:clamp(42px,6.6vw,86px)}#top p{font-size:clamp(18px,2vw,22px);margin:20px 0 26px;max-width:30em}#top svg{width:100%}
+@media(max-width:800px){#top .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><div class="w"><a href="#top">ROADTOCCNA</a><a href="#paquet">Le paquet</a><a href="#reseaux">Sous-réseaux</a><a href="#labo">Labo</a><a href="#route">La route</a><a href="#astuces">Astuces</a></div></nav>
+<section id="top"><div class="w"><div><h1>Partir de zéro, arriver au CCNA.</h1><p>Je suis étudiant en télécoms et réseaux, et au départ je n’y connaissais rien. Ici, on ne récite pas : on manipule.</p><a href="#paquet" class="b y" style="display:inline-flex;align-items:center;text-decoration:none">Commencer</a></div>
+<svg viewBox="0 0 520 400" role="img" aria-label="Une route qui monte de zéro jusqu’au CCNA, balisée par un câble, un switch et un routeur"><path d="M20 400L150 400C300 330 110 260 260 205S330 110 440 78L470 78C400 130 520 170 400 235S420 330 330 400Z" fill="#00363c"/><path d="M240 400C360 325 215 285 328 222S372 118 455 78" fill="none" stroke="#ffe14d" stroke-width="5" stroke-dasharray="20 16"/><g font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="#08262b"><rect x="8" y="238" width="124" height="68" rx="12" fill="#fff"/><path d="M28 258h52v26H28z" fill="#00a3a3"/><path d="M36 284v8M46 284v8M56 284v8M66 284v8" stroke="#08262b" stroke-width="4"/><text x="90" y="279">IP</text><rect x="372" y="262" width="142" height="62" rx="12" fill="#fff"/><path d="M390 280h36m-8-7l8 7-8 7M426 304h-36m8-7l-8 7 8 7" fill="none" stroke="#08262b" stroke-width="4"/><text x="438" y="300">Switch</text><rect x="118" y="92" width="150" height="62" rx="12" fill="#fff"/><circle cx="148" cy="123" r="19" fill="#00a3a3"/><path d="M148 110v26M135 123h26" stroke="#fff" stroke-width="4"/><text x="178" y="130">Routeur</text><path d="M455 78V6" stroke="#08262b" stroke-width="6"/><path d="M455 6h64l-15 19 15 19h-64z" fill="#ffe14d"/><text x="461" y="32" font-size="17">CCNA</text></g></svg></div></section>
+
+<style>
+#paquet .net{margin-top:32px;background:#eef6f6;border-radius:26px;padding:clamp(14px,3vw,32px)}#sw{overflow-x:auto;scroll-behavior:smooth}#pk{width:100%;min-width:640px;display:block}#pk .p{transition:transform .8s cubic-bezier(.5,0,.2,1)}
+#fr{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}#fr>div{flex:1 1 200px;border-radius:14px;padding:12px 16px;color:#fff;background:var(--c)}#fr b,#fr span{display:block}#fr .m{font-size:15px;overflow-wrap:anywhere}#fr mark{background:var(--sun);color:var(--ink);padding:0 4px;border-radius:4px}
+#say{font-size:20px;line-height:1.45;min-height:92px;max-width:46em}.nv{display:flex;gap:10px;margin-top:16px;align-items:center}
+@media(max-width:600px){#say{min-height:150px;font-size:18px}}
+</style>
+<section id="paquet"><div class="w"><h2>Suivez un paquet, vous comprendrez tout.</h2><p class="lead">Un PC demande une page à un serveur situé dans un autre réseau. Avancez étape par étape et regardez ce qui change dans la trame.</p>
+<div class="net"><div id="sw"><svg id="pk" viewBox="0 0 900 230" role="img" aria-label="PC, switch, routeur, switch et serveur reliés"></svg></div><div id="fr"></div><p id="say" aria-live="polite"></p><div class="nv"><button class="b o" id="pv">Retour</button><button class="b" id="nx">Étape suivante</button><span id="ct"></span></div></div></div></section>
+
+<style>
+#reseaux{background:var(--deep);color:#fff}#reseaux .lead{color:#b7d3d3}#reseaux .t{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:32px;align-items:start}.pan{background:#0a4a51;border-radius:26px;padding:clamp(18px,3vw,30px)}
+.pan label{font-weight:700;display:block;margin-bottom:6px}.pan input[type=text]{width:100%;min-height:50px;border-radius:12px;border:2px solid #3b7d84;background:#00363c;color:#fff;padding:0 14px;font-size:18px}.pan input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
+#bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}#bits>div{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}#bits i{font:700 clamp(12px,1.5vw,17px)/2.1 ui-monospace,monospace;text-align:center;background:#1b6a72;border-radius:4px}#bits .n{background:var(--sun);color:var(--ink)}
+#res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}#res b{display:block;font-size:clamp(16px,1.7vw,19px);overflow-wrap:anywhere}#res span{color:#b7d3d3;font-size:15px}#how{margin-top:20px;padding-top:18px;border-top:1px solid #2b6a71}#how li{padding:4px 0}
+#ans{display:flex;gap:10px;margin:14px 0}#q{font-size:23px;font-weight:700;line-height:1.3}#fb{min-height:80px}#sco{color:var(--sun);font-weight:700}
+@media(max-width:860px){#reseaux .t{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){#bits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="reseaux"><div class="w"><h2>Les sous-réseaux, sans panique.</h2><p class="lead">En jaune, la partie réseau. Le reste appartient aux machines. Déplacez le curseur et regardez la frontière bouger.</p>
+<div class="t"><div class="pan"><label for="ip">Adresse IP</label><input type="text" id="ip" value="192.168.10.77" inputmode="decimal" autocomplete="off"><label for="cidr" style="margin-top:16px">Préfixe : <span id="pf"></span></label><input type="range" id="cidr" min="8" max="30" value="26"><div id="bits"></div><div id="res"></div><ol id="how"></ol></div>
+<div class="pan"><h3>Entraînement</h3><p id="sco" style="margin:4px 0 16px"></p><p id="q"></p><form id="ans"><input type="text" id="a" aria-label="Votre réponse" autocomplete="off"><button class="b y">Valider</button></form><div id="fb" aria-live="polite"></div><button class="b o" id="nq" type="button">Autre question</button></div></div></div></section>
+
+<style>
+#labo .t{display:grid;grid-template-columns:1fr 1.4fr;gap:26px;margin-top:32px}#mi li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:15px 0;border-top:1px solid var(--line)}#mi i{width:26px;height:26px;border-radius:50%;border:2px solid #9db8b8;font:800 15px/22px Archivo;text-align:center}#mi .ok i{background:#0b8f4d;border-color:#0b8f4d;color:#fff}#mi summary{cursor:pointer;color:#00686b;font-weight:600;min-height:32px}#mi code{font-size:15px}#mi details{grid-column:2}
+#cli{background:#06181b;color:#c9f2e4;border-radius:22px;padding:20px;height:480px;overflow:auto;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace}#co{white-space:pre-wrap;overflow-wrap:anywhere}#cf{display:flex;gap:6px}#cf label{color:#fff;flex:none}#ci{flex:1;background:none;border:0;outline:0;color:#fff;font:16px ui-monospace,Menlo,monospace;padding:0}
+@media(max-width:860px){#labo .t{grid-template-columns:minmax(0,1fr)}#cli{height:400px}}
+</style>
+<section id="labo"><div class="w"><h2>Un switch à configurer, ici et maintenant.</h2><p class="lead">Un simulateur réduit : les commandes des missions fonctionnent, abréviations comprises (<code>en</code>, <code>conf t</code>, <code>int fa0/1</code>). Tapez <code>?</code> pour l’aide.</p><div class="t"><ol id="mi"></ol><div id="cli"><div id="co"></div><form id="cf"><label for="ci" id="pr"></label><input id="ci" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div></div></div></section>
+
+<style>
+#route{background:var(--sun)}#route .lead{color:#4b4310}#dm{margin-top:34px;display:grid;gap:12px}#dm label{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.6fr) 62px;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:18px 20px;cursor:pointer}#dm input{width:26px;height:26px;accent-color:#00686b}#dm b{font-size:19px;line-height:1.25}#dm strong{white-space:nowrap;font-size:27px;font-weight:850;text-align:right}#dm label:has(:checked){background:#dff5e6}#pg{margin-top:18px;font-weight:700}
+@media(max-width:760px){#dm label{grid-template-columns:30px minmax(0,1fr) 58px}#dm span{grid-column:2/-1;grid-row:2}}
+</style>
+<section id="route"><div class="w"><h2>La route de l’examen.</h2><p class="lead">L’examen garde son code, 200-301, mais passe en version 2.0 le 3 février 2027. Voici les cinq domaines du nouveau programme et leur poids. Cochez ce que vous maîtrisez.</p><div id="dm"></div><p id="pg" role="status"></p><p style="margin-top:12px"><a style="color:inherit" href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Programme officiel de Cisco (PDF)</a></p></div></section>
+
+<style>
+#as{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 50px;margin-top:30px}#as li{padding:24px 0;border-top:3px solid var(--ink)}#as p{margin-top:6px;color:var(--soft)}
+#cs{margin-top:46px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#cs>div{background:#eef6f6;border-radius:20px;padding:22px}#cs dl{margin:12px 0 0}#cs dt{font:700 16px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}#cs dd{margin:0 0 11px;color:var(--soft)}
+footer{background:var(--deep);color:#b7d3d3;padding:34px 0}footer b{color:#fff}@media(max-width:760px){#as,#cs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="astuces"><div class="w"><h2>Ce qui débloque quand on débute.</h2><ul id="as"></ul><h2 style="margin-top:70px;font-size:clamp(28px,4vw,44px)">Les commandes à garder sous la main.</h2><div id="cs"></div></div></section>
+<footer><div class="w"><b>ROADTOCCNA</b>, par Alexandre Devroye. Site étudiant indépendant, sans lien avec Cisco. Cisco et CCNA sont des marques de Cisco Systems.</div></footer>
+
+<script src="roadtoccna.js"></script>
+</body></html>
