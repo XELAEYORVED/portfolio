@@ -24,6 +24,7 @@ Je suis étudiant en **bachelier Réseaux & Télécommunications à la HEH** (La
 - [Lancer le projet en local](#lancer-le-projet-en-local)
 - [Déploiement](#déploiement)
 - [Performance & SEO](#performance--seo)
+- [Sécurité](#sécurité)
 - [Contact](#contact)
 
 ## Fonctionnalités
@@ -49,7 +50,10 @@ Je suis étudiant en **bachelier Réseaux & Télécommunications à la HEH** (La
 
 ```
 portfolio/
-├── index.html             # La page : HTML, CSS et scène 3D
+├── index.html             # La page : HTML et CSS
+├── scene.js               # La scène 3D et l'ouverture des fiches
+├── parcours.js            # L'animation du parcours
+├── vercel.json            # Les en-têtes de sécurité
 ├── projets.js             # Les textes de tous les projets
 ├── cartes.js              # Le dessin des cartes projets
 ├── demos.js, demos/       # Les démos interactives
@@ -108,6 +112,15 @@ Le site est hébergé sur **Vercel** et se déploie tout seul :
 - Cartes projets écrites dans le HTML, lisibles sans JavaScript.
 - Pages de démo en `noindex`, pour ne pas concurrencer la page principale.
 - `robots.txt` et `sitemap.xml`, avec le site validé dans Google Search Console.
+
+## Sécurité
+
+Le site n'a ni serveur, ni compte, ni cookie. Les en-têtes de `vercel.json` protègent les visiteurs :
+
+- **Content-Security-Policy** : seuls les scripts du site s'exécutent. Ne pas écrire de `<script>` directement dans une page, il serait bloqué : le mettre dans un fichier `.js`.
+- **Anti-clickjacking** : le site ne peut pas être affiché dans la page d'un autre.
+- **Permissions-Policy** : caméra, micro, position et paiement sont désactivés.
+- Les démos tournent dans des iframes isolées (`sandbox`).
 
 ## Contact
 
