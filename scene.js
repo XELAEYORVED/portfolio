@@ -153,32 +153,39 @@ const measure=()=>{const nw=canvas.clientWidth,nh=canvas.clientHeight;if(nw!==vw
 };
 const ease=x=>x<0?0:x>1?1:x*x*x*(x*(x*6-15)+10),mix=(a,b,m)=>a+(b-a)*m;
 const place=k=>{const r=k.e.getBoundingClientRect();if(k.off)return{x:(vw/2+vh*1.1)*px,y:0,s:k.s(r)*px};return{x:(r.left+r.width/2-vw/2)*px,y:-(r.top+r.height*(.5+(k.dy||0))-vh/2)*px,s:k.s(r)*px}};
-let mx=0,my=0,sx=0,sy=0,drag=null,dr=0,dv=0,born=null,sc=scrollY,last=0,flux=0,elan=0,lu=null,vide=false;
+let mx=0,my=0,sx=0,sy=0,drag=null,dr=0,dv=0,born=null,sc=scrollY,last=0,flux=0,elan=0,lu=null,vide=false,yAvant=scrollY,file=0,saut=null,tour=0,qs=null,montre=0,vit=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/vw-.5;my=e.clientY/vh-.5}if(drag!==null){dv=(e.clientX-drag)*.011;dr+=dv;drag=e.clientX}});
 stage.addEventListener('pointerdown',e=>{drag=e.clientX;dv=0});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
 const frame=now=>{
- const sway=calm?0:1,dt=Math.min(.05,(now-last)/1000||.016),lisse=v=>1-Math.exp(-dt*v);last=now;if(born===null)born=now;
+ const sway=calm?0:1,brut=Math.max(.004,(now-last)/1000||.016),dt=Math.min(.05,(now-last)/1000||.016),lisse=v=>1-Math.exp(-dt*v);last=now;if(born===null)born=now;
  // le métal coule plus vite et se tord quand on défile
  const ecart=Math.max(-1,Math.min(1,(scrollY-sc)/vh*3));elan+=(ecart-elan)*lisse(7);flux+=dt*(1+Math.abs(elan)*2.6);const t=calm?2:flux;
  if(touch){mx=Math.sin(now/1900)*.22;my=Math.cos(now/2500)*.2}
- sc+=(scrollY-sc)*(calm?1:1-Math.exp(-dt*11));sx+=(mx-sx)*lisse(3.7);sy+=(my-sy)*lisse(3.7);
+// défilement très rapide : le ruban s'efface tout de suite, puis se redessine à l'arrivée
+ vit+=(Math.abs(scrollY-yAvant)/vh/brut-vit)*lisse(40);const vise=calm?0:Math.min(1,Math.max(0,(vit-2.5)/2));yAvant=scrollY;file+=(vise-file)*lisse(vise>file?45:4.5);if(vise>=1&&file>.6)file=1;
+ sc+=(scrollY-sc)*(calm||file>.95?1:lisse(11));sx+=(mx-sx)*lisse(3.7);sy+=(my-sy)*lisse(3.7);
  let i=0;while(i<keys.length-2&&sc>=keys[i+1].at)i++;
  const a=keys[i],b=keys[i+1],m=ease((sc-a.at)/Math.max(1,b.at-a.at)),pa=place(a),pb=place(b);
  const cache=a.off&&b.off;metalL.visible=!cache;if(!cache){const trace=b.f==='cercle'&&a.f!=='cercle';if(trace)weave(SHAPES[m<.5?a.f:b.f],null,0,t);else weave(SHAPES[a.f],SHAPES[b.f],a.f===b.f?0:m,t);
  belt.position.set(mix(pa.x,pb.x,m),mix(pa.y,pb.y,m),0);belt.scale.setScalar(mix(pa.s,pb.s,m));
- belt.rotation.set(mix(a.r[0],b.r[0],m)+(sy*.35+elan*.4)*sway,mix(a.r[1],b.r[1],m)+sx*.6*sway+Math.sin(t*.3)*.08*sway,mix(a.r[2],b.r[2],m));
- const grow=(calm?1:1-(1-Math.min(1,Math.max(0,(now-born)/2200)))**3)*(trace?Math.abs(1-2*m):1);habille(t,grow,mix(a.w||1,b.w||1,m),mix(a.b||0,b.b||0,m))}
+ belt.rotation.set(mix(a.r[0],b.r[0],m)+(sy*.35+elan*.4*(1-file))*sway,mix(a.r[1],b.r[1],m)+sx*.6*sway+Math.sin(t*.3)*.08*sway,mix(a.r[2],b.r[2],m));
+ const grow=(calm?1:1-(1-Math.min(1,Math.max(0,(now-born)/2200)))**3)*(trace?Math.abs(1-2*m):1)*(1-file)**2;habille(t,grow,mix(a.w||1,b.w||1,m),mix(a.b||0,b.b||0,m))}
  {const q=port.getBoundingClientRect(),v=q.top<vh*1.1&&q.bottom>-vh*.1&&card.userData.off!==false;card.visible=v;if(v){const k=(q.top+q.height/2-vh/2)/vh;card.position.set((q.left+q.width/2-vw/2)*px,-(q.top+q.height/2-vh/2)*px,0);card.scale.setScalar(q.height*px*.88/1.72);card.rotation.set(sy*.2*sway+k*.25*sway,-.3+sx*.6*sway+(calm?0:k*1.1),.03)}}
  // téléphone : un demi-tour cache le changement d'écran
  const r=stage.getBoundingClientRect(),seen=r.top<vh*1.1&&r.bottom>-vh*.1;phone.visible=seen;
  if(seen){const c=vh*(vw<760?.72:.5);let p=0;arts.forEach((x,j)=>{const q=x.getBoundingClientRect(),y=q.top+q.height/2;if(j<arts.length-1){const n=arts[j+1].getBoundingClientRect(),y2=n.top+n.height/2;if(c>=y&&c<y2)p=j+(c-y)/(y2-y)}else if(c>=y)p=j});
-   // les crans de la molette et du doigt sont lissés
-   lu=lu===null||calm?p:lu+(p-lu)*lisse(13);p=lu;
-  const f=Math.floor(p),z=ease((p-f-.22)/.56),n=Math.min(texs.length-1,f+(z>.5?1:0));if(sm.map!==texs[n])sm.map=texs[n];
+   // les crans de la molette et du doigt sont lissés ; un grand saut ne fait qu'un seul tour, jamais une toupie
+   const net=Math.min(texs.length-1,Math.max(0,Math.round(p)));let n;
+   if(lu===null||calm){lu=p;saut=null;montre=net}
+   if(!saut&&!calm&&(Math.abs(p-lu)>.9||file>.5)&&net!==montre)saut={de:tour,vers:tour>Math.PI?T*2:T,k:0,n:net};
+   if(saut){saut.k=Math.min(1,saut.k+dt/.6);tour=mix(saut.de,saut.vers,ease(saut.k));const dos=tour>=saut.vers-Math.PI;if(!dos)saut.n=net;n=dos?saut.n:montre;
+    if(saut.k>=1){if(net!==saut.n)saut={de:0,vers:T,k:0,n:net};else{lu=saut.n;saut=null;tour=0}}}
+   else{lu+=(p-lu)*lisse(13);const f=Math.floor(lu),z=ease((lu-f-.22)/.56);tour=calm?0:z*T;n=Math.min(texs.length-1,f+(z>.5?1:0))}
+   if(!saut||tour>=saut.vers-Math.PI)montre=n;if(sm.map!==texs[n])sm.map=texs[n];
   if(drag===null){const f=dt*60;dr+=dv*f;dv*=.94**f;if(Math.abs(dv)<.01)dr*=.97**f}
-  const e=p-Math.round(p),q=calm?.5:ease((e+.3)/.56),X=(r.left+r.width/2-vw/2)*px,Y=-(r.top+r.height/2-vh/2)*px,SW=r.width*px,SH=r.height*px,ph=mix(.44,.66,q)*SH,lw=Math.min(SW*.98,SH*.86)*mix(1,.74,q),sp=sway*Math.sin(t*.6)*.04;
-  phone.position.set(X+mix(.2,.07,q)*SW,Y-mix(.2,.07,q)*SH,mix(lw*.62,lw*.95,q));phone.scale.setScalar(ph/2*(1-mix(lw*.62,lw*.95,q)/DIST));phone.rotation.set(.06+sy*.25*sway,(calm?0:z*T)+mix(-.5,-.3,q)+sx*.5*sway+sp+dr,.04);
-  const shut=calm?0:Math.sin(Math.PI*z)**.8;mac.visible=true;mac.scale.setScalar(lw/2.4);mac.position.set(X-mix(.03,.12,q)*SW,Y+mix(-.13,.06,q)*SH,mix(0,-1.6,q));mac.rotation.set(.3+sy*.15*sway,mix(.16,.42,q)+sx*.35*sway-sp+dr*.6,0);lid.rotation.x=mix(-.24,Math.PI/2-.015,shut);if(pcM.map!==pcT[n])pcM.map=pcT[n];}else{mac.visible=false;lu=null}
+  const e=lu-Math.round(lu),qv=calm?.5:ease((e+.3)/.56);qs=qs===null||calm?qv:qs+(qv-qs)*lisse(16);const q=qs,X=(r.left+r.width/2-vw/2)*px,Y=-(r.top+r.height/2-vh/2)*px,SW=r.width*px,SH=r.height*px,ph=mix(.44,.66,q)*SH,lw=Math.min(SW*.98,SH*.86)*mix(1,.74,q),sp=sway*Math.sin(t*.6)*.04;
+  phone.position.set(X+mix(.2,.07,q)*SW,Y-mix(.2,.07,q)*SH,mix(lw*.62,lw*.95,q));phone.scale.setScalar(ph/2*(1-mix(lw*.62,lw*.95,q)/DIST));phone.rotation.set(.06+sy*.25*sway,tour+mix(-.5,-.3,q)+sx*.5*sway+sp+dr,.04);
+  const shut=calm?0:Math.abs(Math.sin(tour/2))**.8;mac.visible=true;mac.scale.setScalar(lw/2.4);mac.position.set(X-mix(.03,.12,q)*SW,Y+mix(-.13,.06,q)*SH,mix(0,-1.6,q));mac.rotation.set(.3+sy*.15*sway,mix(.16,.42,q)+sx*.35*sway-sp+dr*.6,0);lid.rotation.x=mix(-.24,Math.PI/2-.015,shut);if(pcM.map!==pcT[n])pcM.map=pcT[n];}else{mac.visible=false;lu=qs=saut=null;tour=0}
  // rien à l'écran : la carte graphique se repose
  const plein=metalL.visible||seen||card.visible;
  if(plein||!vide)renderer.render(scene,cam);vide=!plein};
