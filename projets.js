@@ -4,6 +4,11 @@
 //     Tant qu'il est vide, le bouton de la fiche mène au profil GitHub ci-dessous.
 window.GITHUB='https://github.com/XELAEYORVED';
 window.PROJETS=[
+{id:'studypulse',l:'',w:'https://studypulse-app.pages.dev',f:1,n:'StudyPulse',s:'En ligne, sur invitation',c:['#1c2a4a','#07080c'],g:'<path d="M3 12h4l2.500-7 5 14 2.500-7h4"/>',
+ d:'Une application pour organiser ses cours, ses chapitres et ses examens, sur ordinateur et sur téléphone.',
+ i:'Pendant le blocus, les cours, les dates et les chapitres à revoir sont vite éparpillés. StudyPulse les réunit et propose quoi réviser ensuite.',
+ e:[['L’interface','Du HTML, du CSS et du JavaScript, sans framework : l’application est légère et s’ouvre vite.'],['Le calcul','Un examen proche et un cours mal maîtrisé passent en premier. Le plan de blocus répartit ensuite les jours jusqu’aux examens.'],['Les données','Elles sont gardées sur l’appareil pour travailler hors ligne, puis synchronisées avec une base PostgreSQL, chez Supabase.'],['La connexion','On entre avec son compte Google et un code d’invitation. L’application ne voit jamais le mot de passe Google.'],['La sécurité','C’est la base qui vérifie chaque accès, pas l’écran : un étudiant ne peut lire que ses propres données.'],['Sur téléphone','Elle s’ajoute à l’écran d’accueil et s’ouvre comme une application.']],
+ im:['studypulse-pc.jpg','studypulse-tel.jpg','studypulse-cours.jpg'],k:['javascript','html5','supabase','postgresql','chartjs','cloudflare']},
 {id:'recruitmatch',l:'',f:1,n:'RecruitMatch',s:'Projet phare',c:['#0a84ff','#0040a8'],g:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.6-6.3 6-6.3s6 2.3 6 6.300M15.5 10.500l2.2 2.200L22 8"/>',
  d:'Une plateforme qui lit des CV et les compare à des offres d’emploi grâce à l’IA : extraction, score de correspondance et chatbot d’aide au recrutement.',
  i:'Trier des dizaines de CV à la main prend du temps, et deux recruteurs ne retiennent pas les mêmes profils. L’idée : donner la même lecture à chaque CV, et expliquer le résultat.',

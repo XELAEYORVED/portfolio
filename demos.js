@@ -10,6 +10,14 @@ const keys=(el,down,up=()=>{})=>{const c={},kd=e=>{if(/^Arrow|^ $/.test(e.key)){
  return()=>{removeEventListener('keydown',kd);removeEventListener('keyup',ku)}};
 
 window.DEMOS={
+studypulse(el){const N=['Pas compris','En cours','Presque','Maîtrisé'],K=['#ff453a','#ff9f0a','#ffd60a','#30d158'],C=[['Mathématiques',9,[['Dérivées',2],['Intégrales',1]]],['Droit',13,[['Le contrat',1],['La responsabilité',0]]],['Anglais',17,[['Essay',2],['Listening',2]]]];
+ el.innerHTML=`<p>Touchez un chapitre pour changer son niveau : l’ordre de révision se recalcule.</p><div class="chips">${C.map(([,,h],i)=>h.map((_,j)=>`<button type="button" data-c="${i}" data-h="${j}"></button>`).join('')).join('')}</div><p class="big" aria-live="polite"></p><div class="rank"></div><small>Même calcul que dans l’application : examen proche × cours peu maîtrisé. Cours fictifs.</small>`;
+ const go=()=>{$$(el,'.chips button').forEach(b=>{const[t,m]=C[b.dataset.c][2][b.dataset.h];b.innerHTML=`<span style="display:inline-block;width:10px;height:10px;border-radius:9px;margin-right:8px;background:${K[m]}"></span>${t} : ${N[m]}`});
+  const L=C.map(([n,j,h])=>{const p=h.reduce((a,x)=>a+x[1],0)/(3*h.length);return{n,j,h,p,v:Math.max(.05,1-p)/(1+j/7)}}).sort((a,b)=>b.v-a.v||a.j-b.j),f=[...L[0].h].sort((a,b)=>a[1]-b[1])[0];
+  $(el,'.big').textContent=L.every(x=>x.p===1)?'Tout est maîtrisé, bravo.':`À réviser maintenant : ${f[0]}, en ${L[0].n}.`;
+  $(el,'.rank').innerHTML=L.map(x=>`<div class="bar"><b>${x.n}</b><i><u style="width:${Math.round(x.p*100)}%"></u></i><strong>${Math.round(x.p*100)} %</strong><small>Examen dans ${x.j} jours</small></div>`).join('')};
+ $$(el,'.chips button').forEach(b=>b.onclick=()=>{const h=C[b.dataset.c][2][b.dataset.h];h[1]=(h[1]+1)%4;go()});go()},
+
 recruitmatch(el){const S=['TypeScript','React','Python','SQL','Docker','API REST','Tests','Linux'],P=[['Profil A',[0,1,5,6]],['Profil B',[2,3,4,5,7]],['Profil C',[0,1,2,3]],['Profil D',[3,4,7]]];
  el.innerHTML=`<p>Choisissez les compétences de l’offre, le classement se refait en direct.</p>${chips(S,[0,1,5])}<div class="rank"></div>`;
  const go=()=>{const r=on(el),L=P.map(([n,c])=>{const m=r.filter(x=>c.includes(x));return{n,v:r.length?Math.round(m.length/r.length*100):0,miss:r.filter(x=>!c.includes(x)).map(x=>S[x])}}).sort((a,b)=>b.v-a.v);
